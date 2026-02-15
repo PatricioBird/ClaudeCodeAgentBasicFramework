@@ -1,4 +1,4 @@
-# Claude Code Agent Orchestration Framework
+# Claude Code Basic Agent Orchestration Framework
 
 A reusable subagent orchestration pattern for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) that coordinates three specialized agents — **Architect**, **Developer**, and **Code Reviewer** — through a filesystem-based communication bus.
 
