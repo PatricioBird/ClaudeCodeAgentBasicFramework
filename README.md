@@ -1,4 +1,65 @@
-# Claude Code Basic Agent Orchestration Framework
+===================================================================================================================ITERATION-2=================================================================================================================================================
+# Claude Code Basic Agent Orchestration Framework Iteration-2
+The core concept is still the same but with a new approach on organizing different tasks (or user stories) implementation. Agents can record their progress and create specific output .md files based on the task context.
+Agents now make use of the new Claude Code Agent Memory functionality. This helps agents improve themselves. So when a mistake is done at a specific task implementation, they will learn and keep track of it for a future implementation. (This is stored at a global project level)
+Improved orchestration-guide.md file.
+This improvement allows the orchestrator to continue any task left by another orchestrator session or easily going back to an already implemented task.
+
+CHANGES
+-Per-task folders (tasks/<slug>/) — Each implementation task gets its own self-contained folder with task.md, plan.md, review.md, activity-log.md, and a new status.md. Slug-only naming per your preference (e.g., customer-segmentation).
+-Master index (master-index.md) — A dashboard file at the orchestration root that tracks all tasks with status, phase, folder link, and summary. Updated after every state change. A new orchestrator reads this first to understand the full landscape.
+-Session startup protocol (new Phase 0) — Every new session reads master-index.md then lessons.md, identifies in-progress/blocked tasks, and resumes from where the previous session left off.
+-status.md — A new "vital resumption file" per task that captures current phase, blockers, key decisions, files modified, and rework cycle history. This is the single file a new orchestrator needs to read to pick up any task.
+-Per-task activity logs — Each task folder gets its own activity-log.md instead of a global one, keeping context self-contained.
+-Agent types corrected — Updated subagent_type references to use the actual custom agent names (salesforce-architect, salesforce-developer, salesforce-code-reviewer) instead of generic types. (in orchestration-guide.md)
+-HANDOFF logging — New log entry type for when a session ends mid-task, ensuring continuity. (It's not guaranteed to always work).
+
+
+.claude/orchestration/
+├── master-index.md              ← Dashboard of all tasks (read first every session)
+├── lessons.md                   ← Cross-task lessons (persistent, append-only)
+├── orchestrator-guide.md        ← This file
+├── task-template.md             ← Template for task.md files
+└── tasks/
+    └── Task-1/   ← Example task folder
+        ├── task.md              ← Original request & requirements (orchestrator)
+        ├── activity-log.md      ← All orchestrator + agent activity (shared)
+        ├── status.md            ← Current phase, blockers, vital resumption (orchestrator)
+        ├── architect/           ← Architect agent output
+        │   ├── plan.md          ← Design & implementation plan
+        │   └── *.md             ← Additional architecture docs (decision records, etc.)
+        ├── developer/           ← Developer agent output
+        │   └── *.md             ← Implementation notes, migration guides, etc.
+        ├── reviewer/            ← Reviewer agent output
+        │   ├── review.md        ← Latest code review findings
+        │   └── *.md             ← Additional review docs (security analysis, etc.)
+        └── scripts/             ← Task-related scripts
+            └── *.apex, *.sh     ← Apex anonymous scripts, shell scripts, etc.
+
+
+
+
+Orchestrator initialization prompt for starting a new task:
+
+You are the orchestrator. Follow the guide at `.claude/orchestration/orchestrator-guide.md` exactly.
+
+Agents at your disposal:
+- Architect: @[NameOfYourAgent]
+- Developer: @[NameOfYourAgent]
+- Code Reviewer: @[NameOfYourAgent]
+
+Execute Phase 0 (read master-index.md and lessons.md), then proceed with this new task:
+
+<task>
+[DESCRIBE YOUR TASK HERE]
+</task>
+
+
+
+===============================================================================================================================================================================================================================================================================
+
+===================================================================================================================ITERATION-1=================================================================================================================================================
+# Claude Code Basic Agent Orchestration Framework Iteration-1
 
 A reusable subagent orchestration pattern for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) that coordinates three specialized agents — **Architect**, **Developer**, and **Code Reviewer** — through a filesystem-based communication bus.
 
