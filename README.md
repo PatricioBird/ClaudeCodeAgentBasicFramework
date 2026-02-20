@@ -1,4 +1,4 @@
-===================================================================================================================ITERATION-2=================================================================================================================================================
+===================================ITERATION-2==============================================
 # Claude Code Basic Agent Orchestration Framework Iteration-2
 The core concept is still the same but with a new approach on organizing different tasks (or user stories) implementation. Agents can record their progress and create specific output .md files based on the task context.
 Agents now make use of the new Claude Code Agent Memory functionality. This helps agents improve themselves. So when a mistake is done at a specific task implementation, they will learn and keep track of it for a future implementation. (This is stored at a global project level)
@@ -56,9 +56,8 @@ Execute Phase 0 (read master-index.md and lessons.md), then proceed with this ne
 
 
 
-===============================================================================================================================================================================================================================================================================
-
-===================================================================================================================ITERATION-1=================================================================================================================================================
+============================================================================================
+===================================ITERATION-1==============================================
 # Claude Code Basic Agent Orchestration Framework Iteration-1
 
 A reusable subagent orchestration pattern for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) that coordinates three specialized agents — **Architect**, **Developer**, and **Code Reviewer** — through a filesystem-based communication bus.
